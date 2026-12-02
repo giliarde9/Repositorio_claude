@@ -11,3 +11,22 @@ Claude Code skills configured for this repo (`.claude/skills/`):
 | `playwright-skill` | [lackeyjb/playwright-skill](https://github.com/lackeyjb/playwright-skill) | Browser automation with Playwright — screenshots, responsive checks, login flows, and general end-to-end testing. |
 
 All are MIT-licensed third-party skills, vendored as-is with their original `LICENSE` files.
+## Ferramentas de vídeo
+
+| Ferramenta | Fonte | Tipo |
+|---|---|---|
+| HyperFrames | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | 9 skills (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `figma`, `slideshow`, `reverse-any-video`, `remotion-to-hyperframes`, `style-sampling`) |
+| OpenFilm | [openfilm/openfilm](https://github.com/openfilm/openfilm) | skill `openfilm` |
+| Herk Edit Kit | [nateherkai/herk-edit-kit](https://github.com/nateherkai/herk-edit-kit) | projeto (abra a pasta no Claude Code) |
+| OpenMontage | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | projeto (abra a pasta no Claude Code) |
+
+As skills do HyperFrames e do OpenFilm já estão em `.claude/skills/` deste repositório.
+
+**No notebook (vale para qualquer pasta):** rode uma vez
+
+- Mac/Linux: `bash scripts/instalar-ferramentas-video.sh`
+- Windows (PowerShell): `powershell -ExecutionPolicy Bypass -File scripts\instalar-ferramentas-video.ps1`
+
+Isso instala as skills de forma global (`~/.claude/skills`) e baixa o Herk Edit Kit e o OpenMontage em `~/video-tools/`. Requisitos: Node.js 22+, Git, FFmpeg, Python 3 (e `make` no Mac/Linux). Depois, coloque suas chaves de API nos arquivos `.env` de cada kit.
+
+**Na nuvem (claude.ai/code):** o ambiente `REPOSITORIO_01` instala tudo isso automaticamente ao iniciar uma sessão.
