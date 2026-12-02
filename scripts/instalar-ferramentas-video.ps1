@@ -1,5 +1,6 @@
 # Instala as ferramentas de vídeo no Windows (PowerShell).
-# Requisitos: Node.js 22+, Git, FFmpeg e Python 3.
+# Requisitos: Node.js 22+, Git para Windows, FFmpeg e Python 3.10+.
+# Atalho: irm https://raw.githubusercontent.com/giliarde9/Repositorio_claude/main/scripts/instalar-ferramentas-video.ps1 | iex
 # Uso: powershell -ExecutionPolicy Bypass -File scripts\instalar-ferramentas-video.ps1
 $Dest = if ($env:VIDEO_TOOLS_DIR) { $env:VIDEO_TOOLS_DIR } else { Join-Path $HOME "video-tools" }
 New-Item -ItemType Directory -Force -Path $Dest | Out-Null
@@ -25,6 +26,13 @@ python -m venv .venv
 Push-Location remotion-composer; npm install; Pop-Location
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 Pop-Location
+
+Write-Host "==> rea-video em $Dest\rea-video (programa + skill)"
+if (-not (Test-Path rea-video)) { git clone --depth 1 https://github.com/JuneYaooo/rea-video.git }
+# O instalador do rea-video roda no Git Bash (vem junto com o Git para Windows)
+bash rea-video/scripts/install_skill.sh
+if ($LASTEXITCODE -ne 0) { Write-Host "!! rea-video: instalação falhou" }
+Set-Location $Dest
 
 Write-Host ""
 Write-Host "Pronto. Coloque suas chaves de API em:"

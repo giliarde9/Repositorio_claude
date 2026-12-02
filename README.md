@@ -19,14 +19,15 @@ All are MIT-licensed third-party skills, vendored as-is with their original `LIC
 | OpenFilm | [openfilm/openfilm](https://github.com/openfilm/openfilm) | skill `openfilm` |
 | Herk Edit Kit | [nateherkai/herk-edit-kit](https://github.com/nateherkai/herk-edit-kit) | projeto (abra a pasta no Claude Code) |
 | OpenMontage | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | projeto (abra a pasta no Claude Code) |
+| rea-video | [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) | programa `rea-video` + skill (desmonta um vídeo plano a plano e diz como refazer) |
 
 As skills do HyperFrames e do OpenFilm já estão em `.claude/skills/` deste repositório.
 
-**No notebook (vale para qualquer pasta):** rode uma vez
+**No notebook (vale para qualquer pasta):** cole um comando no terminal, uma vez só
 
-- Mac/Linux: `bash scripts/instalar-ferramentas-video.sh`
-- Windows (PowerShell): `powershell -ExecutionPolicy Bypass -File scripts\instalar-ferramentas-video.ps1`
+- Mac/Linux (Terminal): `curl -fsSL https://raw.githubusercontent.com/giliarde9/Repositorio_claude/main/scripts/instalar-ferramentas-video.sh | bash`
+- Windows (PowerShell): `irm https://raw.githubusercontent.com/giliarde9/Repositorio_claude/main/scripts/instalar-ferramentas-video.ps1 | iex`
 
-Isso instala as skills de forma global (`~/.claude/skills`) e baixa o Herk Edit Kit e o OpenMontage em `~/video-tools/`. Requisitos: Node.js 22+, Git, FFmpeg, Python 3 (e `make` no Mac/Linux). Depois, coloque suas chaves de API nos arquivos `.env` de cada kit.
+Isso instala as skills de forma global (`~/.claude/skills`) e baixa o Herk Edit Kit, o OpenMontage e o rea-video em `~/video-tools/`. Requisitos: Node.js 22+, Git, FFmpeg, Python 3.10+ (e `make` no Mac/Linux; Git para Windows no Windows). Depois, coloque suas chaves de API nos arquivos `.env` de cada kit.
 
 **Na nuvem (claude.ai/code):** o ambiente `REPOSITORIO_01` instala tudo isso automaticamente ao iniciar uma sessão.
